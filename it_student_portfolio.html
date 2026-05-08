@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Meyrushan Nadarajan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132240;
+    --gold: #c8972b;
+    --gold-light: #f0c96e;
+    --cream: #f9f6f0;
+    --text: #1a1a2e;
+    --text-muted: #5a5a72;
+    --border: rgba(10,22,40,0.12);
+    --white: #ffffff;
+    --section-bg: #f4f7fc;
+  }
+
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,22,40,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 60px;
+    border-bottom: 1px solid rgba(200,151,43,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    letter-spacing: 0.03em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 100px 5rem 5rem;
+    position: relative;
+    overflow: hidden;
+    scroll-snap-align: start;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -40%; right: -10%;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,151,43,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content { max-width: 720px; z-index: 1; }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(200,151,43,0.15);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(200,151,43,0.3);
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 span { color: var(--gold-light); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: inline-flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+
+  .btn-outline {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  /* SECTION COMMON */
+  section {
+    padding: 5rem 5rem 2.5rem;
+    height: 100vh;
+    overflow-y: auto;
+    scroll-snap-align: start;
+    box-sizing: border-box;
+  }
+  section:not(.hero):nth-child(even) { background: var(--section-bg); }
+
+  .section-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--navy);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .section-divider {
+    width: 48px; height: 3px;
+    background: var(--gold);
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* INTRO */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .avatar-card {
+    background: var(--navy);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    position: sticky; top: 80px;
+  }
+
+  .avatar-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: rgba(200,151,43,0.2);
+    border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--gold-light);
+  }
+
+  .avatar-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+
+  .avatar-title {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1.5rem;
+  }
+
+  .info-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    text-align: left;
+  }
+
+  .info-pill-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .intro-text p {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.85;
+  }
+
+  .intro-text p strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* JOURNAL */
+  .journal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .journal-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+
+  .journal-card:hover {
+    box-shadow: 0 4px 24px rgba(10,22,40,0.08);
+  }
+
+  .journal-week {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .journal-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .journal-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .journal-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    background: rgba(10,22,40,0.06);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  /* CAREER */
+  .career-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .career-block h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .goal-item {
+    display: flex; gap: 14px;
+    margin-bottom: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .goal-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .goal-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .goal-text span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .skill-bar-row { margin-bottom: 1rem; }
+  .skill-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .skill-bar-track {
+    height: 6px;
+    background: rgba(10,22,40,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 3px;
+    transition: width 1s ease;
+  }
+
+  /* CV */
+  .cv-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+
+  .cv-section { margin-bottom: 2rem; }
+
+  .cv-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .cv-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(10,22,40,0.1);
+  }
+
+  .cv-entry {
+    margin-bottom: 1.25rem;
+    padding-left: 1rem;
+    border-left: 2px solid rgba(200,151,43,0.3);
+  }
+
+  .cv-entry-title {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 15px;
+  }
+
+  .cv-entry-sub {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 500;
+    margin: 2px 0;
+  }
+
+  .cv-entry-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .cv-sidebar .skill-tag {
+    display: inline-block;
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin: 4px 4px 4px 0;
+  }
+
+  /* CERTIFICATE */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .cert-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .cert-card:hover {
+    box-shadow: 0 8px 32px rgba(10,22,40,0.12);
+    transform: translateY(-3px);
+  }
+
+  .cert-card-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cert-card-body {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .cert-card-body h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 0.35rem;
+    line-height: 1.3;
+  }
+
+  .cert-card-body p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .cert-badge-label {
+    display: inline-block;
+    background: rgba(200,151,43,0.12);
+    color: var(--gold);
+    border: 1px solid rgba(200,151,43,0.35);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none;
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.85);
+    align-items: center; justify-content: center;
+  }
+  .lightbox.active { display: flex; }
+
+  .lightbox-img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 16px 64px rgba(0,0,0,0.5);
+    object-fit: contain;
+  }
+
+  .lightbox-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 13px;
+    border-top: 1px solid rgba(200,151,43,0.2);
+    scroll-snap-align: start;
+  }
+
+  footer span { color: var(--gold-light); }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+    z-index: 101;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+
+    .nav-hamburger { display: flex; }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 60px;
+      left: 0; right: 0;
+      flex-direction: column;
+      background: rgba(10,22,40,0.98);
+      padding: 0.5rem 1.5rem 1.5rem;
+      gap: 0;
+      border-bottom: 1px solid rgba(200,151,43,0.25);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-links li:last-child { border-bottom: none; }
+    .nav-links a { font-size: 15px; }
+
+    section { padding: 4.5rem 1.25rem 2rem; height: 100vh; overflow-y: auto; }
+    .hero { padding: 90px 1.25rem 3rem; height: 100vh; }
+
+    .hero-cta { flex-direction: column; align-items: stretch; }
+    .hero-cta > * { text-align: center; justify-content: center; width: 100%; }
+
+    .intro-grid, .career-columns, .cv-layout { grid-template-columns: 1fr; }
+    .avatar-card { position: static; }
+
+    .journal-grid { grid-template-columns: 1fr; }
+    .cert-grid { grid-template-columns: 1fr; }
+
+    .career-columns { gap: 2rem; }
+    .cv-layout { gap: 2rem; }
+
+    .download-bar { flex-direction: column; }
+    .btn-download, .btn-download-outline { width: 100%; justify-content: center; }
+
+    .section-title { font-size: 1.7rem; }
+    footer { padding: 2rem 1.25rem; font-size: 12px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero-sub { font-size: 1rem; }
+    .hero-eyebrow { font-size: 11px; }
+    .cv-layout { gap: 1.5rem; }
+    .career-columns { gap: 1.5rem; }
+    .journal-card { padding: 1.25rem; }
+    .cert-card-body { padding: 1rem 1.25rem; }
+  }
+
+  .btn-download {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, opacity 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-download:hover { background: var(--gold-light); }
+  .btn-download:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .btn-download-outline {
+    background: transparent;
+    color: var(--navy);
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    border: 1.5px solid rgba(10,22,40,0.3);
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: border-color 0.2s, color 0.2s, opacity 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-download-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-download-outline:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .download-bar { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Meyrushan Nadarajan</div>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#intro" onclick="closeMenu()">About</a></li>
+    <li><a href="#journal" onclick="closeMenu()">Journal</a></li>
+    <li><a href="#career" onclick="closeMenu()">Career Plan</a></li>
+    <li><a href="#cv" onclick="closeMenu()">CV</a></li>
+    <li><a href="#certificate" onclick="closeMenu()">Certificate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="hero-eyebrow">PPW Portfolio — 2026</span>
+    <h1>Hello, I'm<br/><span>Meyrushan Nadarajan</span></h1>
+    <p class="hero-sub">Passionate Full-Stack Developer with hands-on experience in React, Next.js, Node.js, and Spring Boot. Skilled in building scalable web applications and delivering high-quality software through Agile methodologies.</p>
+    <div class="hero-cta">
+      <a href="#intro" class="btn-primary">View Portfolio</a>
+      <a href="#cv" class="btn-outline">See My CV</a>
+      <a href="https://github.com/meyrushan29/portfolio_meyrushan_it22564818" target="_blank" class="btn-outline" style="display:inline-flex;align-items:center;gap:7px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg> GitHub</a>
+      <button class="btn-outline" onclick="downloadPortfolio(this)">&#11015; Download Full Portfolio</button>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="intro" style="background: var(--white);">
+  <div class="section-tag">Section 01</div>
+  <h2 class="section-title">Introduction to Myself</h2>
+  <div class="section-divider"></div>
+
+  <div class="intro-grid">
+    <div class="avatar-card">
+      <div class="avatar-circle">MN</div>
+      <div class="avatar-name">Meyrushan Nadarajan</div>
+      <div class="avatar-title">Full Stack Developer</div>
+      <div class="info-pill"><span class="info-pill-dot"></span> SLIIT, Malabe, Sri Lanka</div>
+      <div class="info-pill"><span class="info-pill-dot"></span> +94 77 630 9171</div>
+      <div class="info-pill"><span class="info-pill-dot"></span> No. 504, Welivitta Rd, Kaduwela</div>
+      <div class="info-pill"><span class="info-pill-dot"></span> meyrushan29@gmail.com</div>
+      <div class="info-pill"><span class="info-pill-dot"></span> LinkedIn: meyrushan-nadarajan</div>
+      <div class="info-pill"><span class="info-pill-dot"></span> GitHub: <a href="https://github.com/meyrushan29" target="_blank" style="color: var(--gold-light); text-decoration: none;">meyrushan29</a></div>
+    </div>
+
+    <div class="intro-text">
+      <p>My name is <strong>Meyrushan Nadarajan</strong>, and I am currently pursuing a <strong>Bachelor of Science in Information Technology (Special)</strong> at <strong>Sri Lanka Institute of Information Technology (SLIIT)</strong>, Malabe. I am a passionate Full-Stack Developer with hands-on experience in React, Next.js, Node.js, and Spring Boot.</p>
+
+      <p>I have worked professionally as a <strong>Software Engineer Intern</strong> and subsequently as an <strong>Associate Software Engineer</strong> at D-Gateway Innovations (Pvt) Ltd, where I gained real-world experience developing scalable and secure web applications, integrating RESTful APIs, and implementing responsive UI/UX designs.</p>
+
+      <p>Through the <strong>PPW (Personal and Professional Wellbeing)</strong> module, I have had the opportunity to reflect deeply on who I am, where I want to go, and how I plan to get there. This portfolio is a testament to that journey — capturing my academic growth, career development, and professional aspirations.</p>
+
+      <p>I am enthusiastic about <strong>AI integration in web applications, performance optimization, and continuous learning</strong>. I actively contribute to open-source projects on GitHub and am always seeking new challenges that push the boundaries of my technical and personal capabilities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTIVE JOURNAL -->
+<section id="journal">
+  <div class="section-tag">Section 02</div>
+  <h2 class="section-title">Reflective Journal</h2>
+  <div class="section-divider"></div>
+  <p style="color: var(--text-muted); max-width: 620px; margin-bottom: 0.5rem;">A series of reflections on key topics and lessons learned throughout the PPW module. Each entry captures my thoughts, insights, and personal growth.</p>
+
+  <div class="journal-grid">
+    <div class="journal-card">
+      <div class="journal-week">Week 1 – 2</div>
+      <h3>Self-Awareness & Personal Values</h3>
+      <p>In the opening weeks of PPW, I explored the concept of self-awareness. I learned to identify my core values — integrity, curiosity, and collaboration — and understand how these guide my decisions. This was an eye-opening experience that helped me see my strengths and areas for growth more clearly.</p>
+      <span class="journal-tag">Self-Development</span>
+    </div>
+
+    <div class="journal-card">
+      <div class="journal-week">Week 3 – 4</div>
+      <h3>Communication & Interpersonal Skills</h3>
+      <p>This module introduced me to effective communication strategies including active listening, assertive expression, and professional writing. I practiced these in group discussions and presentations, which significantly boosted my confidence in professional settings.</p>
+      <span class="journal-tag">Communication</span>
+    </div>
+
+    <div class="journal-card">
+      <div class="journal-week">Week 5 – 6</div>
+      <h3>Goal Setting & Time Management</h3>
+      <p>I was introduced to frameworks like SMART goals and the Eisenhower Matrix for prioritizing tasks. Applying these tools helped me manage my academic workload more effectively and set clearer intentions for my professional future.</p>
+      <span class="journal-tag">Productivity</span>
+    </div>
+
+    <div class="journal-card">
+      <div class="journal-week">Week 7 – 8</div>
+      <h3>Teamwork & Leadership in IT</h3>
+      <p>Working on collaborative projects revealed the dynamics of effective teamwork. I explored different leadership styles and identified myself as a democratic leader who values team input. I also learned how conflict resolution plays a vital role in high-performing teams.</p>
+      <span class="journal-tag">Leadership</span>
+    </div>
+
+    <div class="journal-card">
+      <div class="journal-week">Week 9 – 10</div>
+      <h3>Professional Identity & Career Awareness</h3>
+      <p>I researched the IT industry landscape, explored different career paths available to me, and began shaping my professional identity. Creating my LinkedIn profile and refining my personal brand were key milestones during this period.</p>
+      <span class="journal-tag">Career</span>
+    </div>
+
+    <div class="journal-card">
+      <div class="journal-week">Week 11 – 12</div>
+      <h3>Reflection & Future Outlook</h3>
+      <p>In the final weeks, I consolidated everything I learned and reflected on my transformation throughout the PPW journey. I feel more equipped, confident, and purposeful as I move forward into the professional world of IT and engineering.</p>
+      <span class="journal-tag">Reflection</span>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER DEVELOPMENT PLAN -->
+<section id="career" style="background: var(--white);">
+  <div class="section-tag">Section 03</div>
+  <h2 class="section-title">Career Development Plan</h2>
+  <div class="section-divider"></div>
+
+  <div class="career-columns">
+    <div class="career-block">
+      <h3>My Goals</h3>
+
+      <div class="goal-item">
+        <div class="goal-num">1</div>
+        <div class="goal-text">
+          <strong>Short-Term (0–1 Year)</strong>
+          <span>Complete my BSc in Information Technology with distinction at SLIIT. Deepen expertise in cloud platforms (AWS, Azure) and earn an industry certification such as AWS Certified Developer.</span>
+        </div>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-num">2</div>
+        <div class="goal-text">
+          <strong>Mid-Term (1–3 Years)</strong>
+          <span>Grow into a Senior Software Engineer role, leading full-stack projects using React, Node.js, and Spring Boot. Expand into AI integration within web applications and contribute to large-scale production systems.</span>
+        </div>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-num">3</div>
+        <div class="goal-text">
+          <strong>Long-Term (3–5 Years)</strong>
+          <span>Advance into a Tech Lead or Solutions Architect position. Pursue a postgraduate qualification in Software Engineering or AI/Machine Learning and contribute to open-source or social impact technology projects.</span>
+        </div>
+      </div>
+
+      <div class="goal-item">
+        <div class="goal-num">4</div>
+        <div class="goal-text">
+          <strong>Action Steps</strong>
+          <span>Maintain an active GitHub profile, contribute to open-source projects, attend tech meetups and conferences, pursue continuous learning via Coursera and AWS training, and build a strong professional network on LinkedIn.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="career-block">
+      <h3>Skills Progress</h3>
+
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>React / Next.js</span><span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+      </div>
+
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Node.js / Express.js</span><span>80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:80%"></div></div>
+      </div>
+
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Java / Spring Boot</span><span>75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:75%"></div></div>
+      </div>
+
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Databases (MongoDB / MySQL)</span><span>78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:78%"></div></div>
+      </div>
+
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Communication & Leadership</span><span>82%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div>
+      </div>
+
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Agile & Teamwork</span><span>85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+      </div>
+
+      <div class="skill-bar-row">
+        <div class="skill-bar-label"><span>Cloud (AWS / Firebase / Azure)</span><span>60%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:60%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM VITAE -->
+<section id="cv">
+  <div class="section-tag">Section 04</div>
+  <h2 class="section-title">Curriculum Vitae</h2>
+  <div class="section-divider"></div>
+
+  <div class="download-bar">
+    <button class="btn-download" onclick="downloadCV(this)">&#11015; Download CV as A4 PDF</button>
+    <button class="btn-download-outline" onclick="downloadPortfolio(this)">&#11015; Download Full Portfolio</button>
+  </div>
+
+  <div class="cv-layout">
+    <div class="cv-main">
+      <div class="cv-section">
+        <div class="cv-section-title">Education</div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">Bachelor of Science in Information Technology (Special)</div>
+          <div class="cv-entry-sub">Sri Lanka Institute of Information Technology — 2022 to Present</div>
+          <div class="cv-entry-desc">Pursuing a full-time degree specialising in software engineering, web development, and systems design.</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">Higher National Diploma in Information Technology</div>
+          <div class="cv-entry-sub">Sri Lanka Institute of Information Technology — 2022 to 2024</div>
+          <div class="cv-entry-desc">Completed the HND programme with focus on software development and IT fundamentals.</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">GCE Advanced Level Examination</div>
+          <div class="cv-entry-sub">Carmel Fatima College, Kalmunai — 2020</div>
+          <div class="cv-entry-desc">Completed Advanced Level studies in the Physical Science stream.</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">GCE Ordinary Level Examination</div>
+          <div class="cv-entry-sub">RKM Vidyalayam Veeramunai, Sammanthurai — 2015</div>
+          <div class="cv-entry-desc">Completed Ordinary Level examinations with strong academic results.</div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Work Experience</div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">Associate Software Engineer</div>
+          <div class="cv-entry-sub">D-Gateway Innovations (Pvt) Ltd, Malabe — Oct 2024 to 2025</div>
+          <div class="cv-entry-desc">Developed and maintained full-stack web applications using React, Node.js, and Spring Boot. Collaborated with cross-functional teams following Agile/Scrum methodologies.</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">Software Engineer (Intern)</div>
+          <div class="cv-entry-sub">D-Gateway Innovations (Pvt) Ltd, Malabe — Mar 2024 to Sep 2024</div>
+          <div class="cv-entry-desc">Built and integrated RESTful APIs, implemented responsive UI/UX designs, and contributed to production deployments using CI/CD pipelines.</div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Projects</div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">Online Logistic Management System</div>
+          <div class="cv-entry-sub">Web Application — MongoDB, React, ExpressJS, NodeJS</div>
+          <div class="cv-entry-desc">Full-stack MERN application for managing logistics operations with real-time tracking and reporting features.</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">Online Recipe Management System</div>
+          <div class="cv-entry-sub">Web Application — HTML, CSS, JavaScript, PHP</div>
+          <div class="cv-entry-desc">Web-based platform for creating, managing, and sharing recipes with user authentication and search functionality.</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">Online Fruit Store Application</div>
+          <div class="cv-entry-sub">Front-End Development — Vite, React, Tailwind CSS</div>
+          <div class="cv-entry-desc">Responsive e-commerce front end for an online fruit store with dynamic product listings and cart functionality.</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">Online Grocery Ordering System</div>
+          <div class="cv-entry-sub">Web Application — Java, MySQL</div>
+          <div class="cv-entry-desc">Java-based grocery ordering system with database-driven inventory management and order processing.</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-entry-title">IT22564818 Portfolio</div>
+          <div class="cv-entry-sub">Web Application — HTML, CSS, JavaScript &nbsp;·&nbsp; <a href="https://github.com/meyrushan29/portfolio_meyrushan_it22564818" target="_blank" style="color:var(--gold);text-decoration:none;font-weight:600;">&#128279; View on GitHub</a></div>
+          <div class="cv-entry-desc">Personal PPW portfolio website showcasing academic journey, reflective journal, career development plan, CV, and certificates of achievement.</div>
+        </div>
+      </div>
+
+      <div class="cv-section">
+        <div class="cv-section-title">Professional Development</div>
+        <div class="cv-entry">
+          <div class="cv-entry-desc">Certificate in Professional Practice in Software Development &nbsp;·&nbsp; Certificate in Front End Web Development &nbsp;·&nbsp; Certificate in Server-Side Web Programming &nbsp;·&nbsp; Certificate in Agile Project Management in ICT Projects &nbsp;·&nbsp; Certificate in Foundation of Project Management &nbsp;·&nbsp; Certificate in Python Programming &nbsp;·&nbsp; Certificate in Python for Beginners &nbsp;·&nbsp; Certificate in Web Design for Beginners</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-sidebar">
+      <div class="cv-section">
+        <div class="cv-section-title">Frontend</div>
+        <div>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Next.js</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">Material-UI</span>
+          <span class="skill-tag">Bootstrap</span>
+          <span class="skill-tag">WordPress</span>
+        </div>
+      </div>
+
+      <div class="cv-section" style="margin-top: 1.5rem;">
+        <div class="cv-section-title">Backend</div>
+        <div>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">PHP</span>
+        </div>
+      </div>
+
+      <div class="cv-section" style="margin-top: 1.5rem;">
+        <div class="cv-section-title">Languages</div>
+        <div>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">PHP</span>
+        </div>
+      </div>
+
+      <div class="cv-section" style="margin-top: 1.5rem;">
+        <div class="cv-section-title">Databases</div>
+        <div>
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Oracle</span>
+        </div>
+      </div>
+
+      <div class="cv-section" style="margin-top: 1.5rem;">
+        <div class="cv-section-title">Other Skills</div>
+        <div>
+          <span class="skill-tag">Git & GitHub</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">AWS / Firebase / Azure</span>
+          <span class="skill-tag">CI/CD & DevOps</span>
+          <span class="skill-tag">Agile & Scrum</span>
+          <span class="skill-tag">Responsive Design</span>
+        </div>
+      </div>
+
+      <div class="cv-section" style="margin-top: 1.5rem;">
+        <div class="cv-section-title">Soft Skills</div>
+        <div>
+          <span class="skill-tag">Problem-Solving</span>
+          <span class="skill-tag">Critical Thinking</span>
+          <span class="skill-tag">Team Collaboration</span>
+          <span class="skill-tag">Communication</span>
+          <span class="skill-tag">Leadership</span>
+        </div>
+      </div>
+
+      <div class="cv-section" style="margin-top: 1.5rem;">
+        <div class="cv-section-title">References</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 0.75rem;"><strong style="color: var(--navy);">Dr. Junius Anjana</strong><br/>Senior Lecturer, Faculty of Computing — SLIIT<br/>junius.a@sliit.lk</p>
+        <p style="font-size: 13px; color: var(--text-muted);"><strong style="color: var(--navy);">Mr. Nelum Chathuranga</strong><br/>Senior Lecturer, Faculty of Computing — SLIIT<br/>nelum.a@sliit.lk</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATE -->
+<section id="certificate" style="background: var(--white);">
+  <div class="section-tag">Section 05</div>
+  <h2 class="section-title">Certificates of Achievement</h2>
+  <div class="section-divider"></div>
+  <p style="color: var(--text-muted); max-width: 560px; margin-bottom: 0.5rem;">Evidence of courses completed to improve technical and soft skills. Click any certificate to view it in full size.</p>
+
+  <div class="cert-grid">
+    <div class="cert-card" onclick="openLightbox('Certificates/Certificate.png')">
+      <img class="cert-card-img" src="Certificates/Certificate.png" alt="Prompt Design in Vertex AI — Google Cloud" loading="lazy"/>
+      <div class="cert-card-body">
+        <h3>Prompt Design in Vertex AI</h3>
+        <p>Google Cloud &nbsp;·&nbsp; Machine Learning &amp; AI &nbsp;·&nbsp; Skill Badge</p>
+        <span class="cert-badge-label">Introductory · Skill Badge</span>
+      </div>
+    </div>
+
+    <div class="cert-card" onclick="openLightbox('Certificates/1705409963209.jpg')">
+      <img class="cert-card-img" src="Certificates/1705409963209.jpg" alt="Professional Practice in Software Development — University of Moratuwa" loading="lazy"/>
+      <div class="cert-card-body">
+        <h3>Professional Practice in Software Development</h3>
+        <p>Centre for Open &amp; Distance Learning (CODL), University of Moratuwa &nbsp;·&nbsp; 2024</p>
+        <span class="cert-badge-label">E-Certificate · Verified</span>
+      </div>
+    </div>
+
+    <div class="cert-card" onclick="openLightbox('Certificates/1705364827757.jpg')">
+      <img class="cert-card-img" src="Certificates/1705364827757.jpg" alt="Foundations of Project Management — University of Moratuwa" loading="lazy"/>
+      <div class="cert-card-body">
+        <h3>Foundations of Project Management</h3>
+        <p>Centre for Open &amp; Distance Learning (CODL), University of Moratuwa &nbsp;·&nbsp; 2024</p>
+        <span class="cert-badge-label">E-Certificate · Verified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="Certificate"/>
+</div>
+
+<footer>
+  <p><span>Meyrushan Nadarajan</span> &nbsp;·&nbsp; Sri Lanka Institute of Information Technology &nbsp;·&nbsp; Academic Year 2024/2025</p>
+  <p style="margin-top:0.75rem;"><a href="https://github.com/meyrushan29/portfolio_meyrushan_it22564818" target="_blank" style="color:var(--gold-light);text-decoration:none;font-size:13px;">&#128279; View Portfolio Source on GitHub</a></p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('nav-links').classList.remove('open');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('nav')) closeMenu();
+  });
+
+  async function captureSection(el) {
+    const prevOverflow = el.style.overflowY;
+    const prevHeight   = el.style.height;
+    el.style.overflowY = 'visible';
+    el.style.height    = 'auto';
+    const bg = window.getComputedStyle(el).backgroundColor;
+    const canvas = await html2canvas(el, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      logging: false,
+      backgroundColor: (bg && bg !== 'rgba(0, 0, 0, 0)') ? bg : '#ffffff'
+    });
+    el.style.overflowY = prevOverflow;
+    el.style.height    = prevHeight;
+    return canvas;
+  }
+
+  async function downloadCV(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = 'Generating…';
+    btn.disabled = true;
+    try {
+      const canvas = await captureSection(document.getElementById('cv'));
+      const { jsPDF } = window.jspdf;
+      const pdf  = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const pw   = pdf.internal.pageSize.getWidth();
+      const ph   = pdf.internal.pageSize.getHeight();
+      const ratio = canvas.width / canvas.height;
+      let w = pw, h = w / ratio;
+      if (h > ph) { h = ph; w = h * ratio; }
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG',
+                   (pw - w) / 2, (ph - h) / 2, w, h);
+      pdf.save('Meyrushan_CV.pdf');
+    } catch(e) {
+      alert('PDF failed: ' + e.message);
+    } finally {
+      btn.innerHTML = orig;
+      btn.disabled = false;
+    }
+  }
+
+  async function downloadPortfolio(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = 'Generating…';
+    btn.disabled = true;
+    const nav = document.querySelector('nav');
+    nav.style.display = 'none';
+    try {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+      const pw  = pdf.internal.pageSize.getWidth();
+      const ph  = pdf.internal.pageSize.getHeight();
+      const ids = ['home','intro','journal','career','cv','certificate'];
+      for (let i = 0; i < ids.length; i++) {
+        const canvas = await captureSection(document.getElementById(ids[i]));
+        if (i > 0) pdf.addPage();
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pw, ph);
+      }
+      pdf.save('Meyrushan_Portfolio.pdf');
+    } catch(e) {
+      alert('PDF failed: ' + e.message);
+    } finally {
+      nav.style.display = '';
+      btn.innerHTML = orig;
+      btn.disabled = false;
+    }
+  }
+</script>
+
+</body>
+</html>
